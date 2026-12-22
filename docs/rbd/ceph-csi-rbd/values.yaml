@@ -1,4 +1,16 @@
 ---
+# ============================================================================
+# DEPRECATION NOTICE
+# ============================================================================
+# This Helm chart is DEPRECATED and will be removed in Ceph-CSI v3.20.
+#
+# The Ceph-CSI Operator is now the officially supported deployment method
+# for Kubernetes. Please migrate to the operator for automated lifecycle
+# management, upgrades, and configuration.
+#
+# Operator documentation: https://ceph.github.io/ceph-csi-operator
+# ============================================================================
+
 rbac:
   # Specifies whether RBAC resources should be created
   create: true
@@ -98,6 +110,12 @@ nodeplugin:
   priorityClassName: system-node-critical
   # if you are using rbd-nbd client set this value to OnDelete
   updateStrategy: RollingUpdate
+  # Set to true when using netNamespaceFilePath (deprecated). Required when
+  # externallyManagedConfigmap is true and the external ConfigMap sets
+  # rbd.netNamespaceFilePath, because the chart cannot detect that from
+  # csiConfig. Also set automatically when csiConfig includes
+  # rbd.netNamespaceFilePath.
+  hostPID: false
 
   httpMetrics:
     # Metrics only available for cephcsi/cephcsi => 1.2.0
@@ -142,14 +160,14 @@ nodeplugin:
   registrar:
     image:
       repository: registry.k8s.io/sig-storage/csi-node-driver-registrar
-      tag: v2.16.0
+      tag: v2.18.0
       pullPolicy: IfNotPresent
     resources: {}
 
   plugin:
     image:
       repository: quay.io/cephcsi/cephcsi
-      tag: v3.17-canary
+      tag: canary
       pullPolicy: IfNotPresent
     resources: {}
 
@@ -256,7 +274,7 @@ provisioner:
   provisioner:
     image:
       repository: registry.k8s.io/sig-storage/csi-provisioner
-      tag: v6.2.0
+      tag: v6.3.0
       pullPolicy: IfNotPresent
     resources: {}
     args:
@@ -276,7 +294,7 @@ provisioner:
     enabled: true
     image:
       repository: registry.k8s.io/sig-storage/csi-attacher
-      tag: v4.11.0
+      tag: v4.13.0
       pullPolicy: IfNotPresent
     resources: {}
     args:
@@ -293,7 +311,7 @@ provisioner:
     enabled: true
     image:
       repository: registry.k8s.io/sig-storage/csi-resizer
-      tag: v2.1.0
+      tag: v2.2.1
       pullPolicy: IfNotPresent
     resources: {}
     args:
@@ -308,7 +326,7 @@ provisioner:
   snapshotter:
     image:
       repository: registry.k8s.io/sig-storage/csi-snapshotter
-      tag: v8.5.0
+      tag: v8.6.0
       pullPolicy: IfNotPresent
     resources: {}
     args:
